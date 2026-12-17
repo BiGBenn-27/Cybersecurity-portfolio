@@ -8,7 +8,7 @@
 The administrative panel was accessible at a predictable URL without any authentication. An unauthenticated user could access the panel and perform administrative actions.
 
 ## 2. Discovery
-Navigating directly to `/admin` granted access to the administrative panel without a login prompt.
+Navigating directly to `/administrator-panel` granted access to the administrative panel without a login prompt.
 
 ## 3. Exploitation
 Within the administrative panel, the user account `carlos` was deleted. The lab was marked as solved.
@@ -21,5 +21,5 @@ Enforce authentication and server-side authorisation for all administrative endp
 
 ## 6. Forensic Evidence
 Server logs would record the following sequence from a single IP address:
-`GET /admin` followed by `GET /admin/delete?username=carlos`
+`GET /administrator-panel` followed by `GET /administrator-panel/delete?username=carlos`
 This sequence indicates direct access to the administrative panel followed by exploitation.
