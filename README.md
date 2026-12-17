@@ -1,6 +1,6 @@
 # Cybersecurity Portfolio - Pentesting + Digital Forensics
 
-MSc IT Student | Focus: Web Pentesting & Digital Forensics
+MSc IT Student KNUST| Focus: Web Pentesting & Digital Forensics
 
 I don't just break things. I break, fix, and investigate.
 
@@ -10,7 +10,7 @@ I don't just break things. I break, fix, and investigate.
 PortSwigger Web Security Academy labs - how I found the vulnerability, how I exploited it, and how to fix it.
 
 - Lab 01 - Unprotected Admin Functionality
-- Lab 02 - Unprotected Admin with Unpredictable URL (robots.txt leak)
+- Lab 02 - Unprotected Admin with Unpredictable URL (View Page Source Leak)
 - Lab 03 - User Role Controlled by Request Parameter (Coming Soon)
 
 ### 2. Forensics Cases (Blue Team)
