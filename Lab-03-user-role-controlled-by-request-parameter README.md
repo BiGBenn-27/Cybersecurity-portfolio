@@ -1,4 +1,4 @@
-#Lab 03 - User Role Controlled by Request Parameter
+# Lab 03 - User Role Controlled by Request Parameter
 
 Platform: PortSwigger Web Security Academy
 Category: Access Control Vulnerability
@@ -6,17 +6,17 @@ Tools Used: Burp Suite Community Edition, Web Browser
 Author: Benjamin Danquah
 Date: December 2026
 
-##1. Objective
+## 1. Objective
 
 The objective of this lab was to determine whether a standard user could escalate their privileges to administrator level by modifying a request parameter, and to document the forensic evidence of the attack.
 
-##2. Lab Setup
+## 2. Lab Setup
 
 - Logged in as a standard user: wiener
 - Target application: PortSwigger Web Security Academy lab environment
 - Proxy: Burp Suite with Intercept enabled
 
-##3. Observation
+## 3. Observation
 
 When updating my email address on the /my-account page, Burp Suite captured the following POST request:
 
@@ -30,7 +30,7 @@ Analysis:
 
 The vulnerability exists because the server trusted the roleid value supplied by the client, rather than verifying the user's role from the server-side session.
 
-##4. Exploitation Steps
+## 4. Exploitation Steps
 
 1. Logged in as the standard user wiener
 2. Enabled Intercept in Burp Suite
@@ -42,28 +42,29 @@ The vulnerability exists because the server trusted the roleid value supplied by
 8. Refreshed /my-account — the Admin Panel link became visible
 9. Accessed the Admin Panel and deleted the user carlos to complete the lab
 
-##5. Forensic Evidence
+## 5. Forensic Evidence
+- **Before:** Standard dashboard, no Admin Panel
+- **Intercepted Request:** roleid=1 changed to roleid=2
+- **After:** Admin Panel visible, admin privileges granted
+- **Artifacts Preserved:** Burp Suite Proxy History, HTTP requests, Before/After screenshots in /screenshots/
+- **Forensic Note:** In a real case, this attack would leave traces in server logs, session cookies, and database logs — enough for an investigator to reconstruct the full attack timeline and link it to user wiener.
 
-- Before Exploitation: Standard user dashboard with no access to the Admin Panel
-- Intercepted Request: Evidence of roleid=1 modified to roleid=2
-- After Exploitation: Admin Panel visible, with administrative privileges granted
-- Screenshots: Available in the /screenshots/ folder of this repository
 
-##6. Impact
+## 6. Impact
 
 If this vulnerability existed in a production application:
 - Any authenticated attacker could escalate to administrator
 - An attacker could delete users, access sensitive data, and compromise the entire application
 - This could lead to full administrative takeover
 
-##7. Remediation
+## 7. Remediation
 
 - Never trust role values supplied by the client
 - Store user roles exclusively in the server-side session
 - Enforce authorization checks on every administrative endpoint
 - Implement strict server-side access control, rather than relying on hidden or client-side parameters
 
-##8. Lesson Learned
+## 8. Lesson Learned
 
 Client-side parameters are not a security control. If the server does not independently verify them, an attacker can modify them.
 
