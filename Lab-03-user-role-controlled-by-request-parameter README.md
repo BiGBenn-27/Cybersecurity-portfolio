@@ -70,5 +70,3 @@ Client-side parameters are not a security control. If the server does not indepe
 This lab was conducted in an isolated, legal lab environment for educational and defensive security purposes.
 
 ---
-
-Try copy this one. If e still no work, tell me make I send am in 2 small parts.
